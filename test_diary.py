@@ -89,6 +89,19 @@ class TestDiary(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertEqual(found[0]["title"], "Test Day")
     
+    def test_find_entries_by_tag(self):
+        entries = [
+            {"unique_id": 1, "title": "Day One", "content": "Hello", "tags": ["travel", "fun"], "created_at": "2024-05-23T10:00:00"},
+            {"unique_id": 2, "title": "Day Two", "content": "World", "tags": ["work"], "created_at": "2024-05-24T10:00:00"},
+        ]
+        found = diary.find_entries_by_tag(entries, "travel")
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["title"], "Day One")
+
+    def test_find_entries_by_tag_no_match(self):
+        found = diary.find_entries_by_tag(self.entries, "nonexistent")
+        self.assertEqual(found, [])
+
     def test_edit_entry_updates_fields(self):
         result = diary.edit_entry(self.entries, 1, new_title="Updated", new_content="New content", new_tags=["tag2", "tag3"])
         self.assertTrue(result)
