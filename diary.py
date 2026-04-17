@@ -80,16 +80,13 @@ def find_entries_by_tag(entries, tag):
     Returns:
         list: All entries that contain the tag.
     """
-    results = []
-    for entry in entries:
+    def entry_has_tag(entry):
         tags = entry["tags"]
         if isinstance(tags, list):
-            if tag in [t.lower() for t in tags]:
-                results.append(entry)
-        elif isinstance(tags, str):
-            if tag in tags.lower():
-                results.append(entry)
+            return tag in [t.lower() for t in tags]
+        return tag in tags.lower()
 
+    results = [e for e in entries if entry_has_tag(e)]
     if results:
         for entry in results:
             view_entry(entry)
