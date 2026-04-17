@@ -70,6 +70,33 @@ def find_entries_by_title(entries, search_term):
         print("No entries found with that title.\n")
     return results
 
+def find_entries_by_tag(entries, tag):
+    """Find and display all entries that have a given tag.
+
+    Args:
+        entries (list): List of dictionaries representing entries
+        tag (str): The tag to search for
+
+    Returns:
+        list: All entries that contain the tag.
+    """
+    results = []
+    for entry in entries:
+        tags = entry["tags"]
+        if isinstance(tags, list):
+            if tag in [t.lower() for t in tags]:
+                results.append(entry)
+        elif isinstance(tags, str):
+            if tag in tags.lower():
+                results.append(entry)
+
+    if results:
+        for entry in results:
+            view_entry(entry)
+    else:
+        print("No entries found with that tag.\n")
+    return results
+
 def save_entries(entries, filename):
     """Write entries to given JSON file
 
